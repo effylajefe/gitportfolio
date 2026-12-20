@@ -1030,13 +1030,13 @@
 <!-- WORK -->
 <section id="work" style="padding-top: 0;">
   <div class="section-label">02 — Selected Work</div>
-  <a href="https://effyyuefan.framer.website/" target="_blank" rel="noopener" class="portfolio-link fade-up" id="portfolioLink">
+  <a href="./portfolio/" class="portfolio-link fade-up">
     <div class="portfolio-link-inner">
       <div class="portfolio-link-left">
         <div class="portfolio-link-label">Full Portfolio</div>
         <div class="portfolio-link-url">View Portfolio</div>
       </div>
-      <div class="portfolio-link-arrow">↗</div>
+      <div class="portfolio-link-arrow" aria-hidden="true">→</div>
     </div>
   </a>
 </section>
@@ -1190,161 +1190,7 @@
   }, { threshold: 0.1 });
 
   document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
-  // ── Portfolio password gate ──
-  (function () {
-    const link = document.getElementById('portfolioLink');
-    if (!link) return;
-
-    const CORRECT = '0805';
-    const TARGET  = link.href;
-
-    // Build modal
-    const overlay = document.createElement('div');
-    overlay.id = 'pwOverlay';
-    overlay.innerHTML = `
-      <div id="pwModal">
-        <div id="pwIcon">🔒</div>
-        <div id="pwTitle">Protected Content</div>
-        <div id="pwSub">Enter the password to view the portfolio.</div>
-        <input id="pwInput" type="password" placeholder="Password" autocomplete="off" />
-        <div id="pwError">Incorrect password. Try again.</div>
-        <div id="pwBtns">
-          <button id="pwCancel">Cancel</button>
-          <button id="pwSubmit">Unlock ↗</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-
-    const modal   = document.getElementById('pwModal');
-    const input   = document.getElementById('pwInput');
-    const errMsg  = document.getElementById('pwError');
-    const btnSubmit = document.getElementById('pwSubmit');
-    const btnCancel = document.getElementById('pwCancel');
-
-    function openModal(e) {
-      e.preventDefault();
-      overlay.classList.add('visible');
-      input.value = '';
-      errMsg.style.display = 'none';
-      setTimeout(() => input.focus(), 80);
-    }
-
-    function closeModal() {
-      overlay.classList.remove('visible');
-    }
-
-    function tryUnlock() {
-      if (input.value === CORRECT) {
-        closeModal();
-        window.open(TARGET, '_blank', 'noopener');
-      } else {
-        errMsg.style.display = 'block';
-        modal.classList.add('shake');
-        input.value = '';
-        setTimeout(() => modal.classList.remove('shake'), 500);
-        input.focus();
-      }
-    }
-
-    link.addEventListener('click', openModal);
-    btnCancel.addEventListener('click', closeModal);
-    btnSubmit.addEventListener('click', tryUnlock);
-    input.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
-    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-  })();
 </script>
-
-<!-- Password modal styles -->
-<style>
-  #pwOverlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(10,10,11,0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-  }
-  #pwOverlay.visible { display: flex; }
-
-  #pwModal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 40px 36px 32px;
-    width: min(420px, 90vw);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    animation: pwFadeIn 0.25s cubic-bezier(0.16,1,0.3,1);
-  }
-
-  @keyframes pwFadeIn {
-    from { opacity: 0; transform: scale(0.94) translateY(12px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  @keyframes pwShake {
-    0%,100% { transform: translateX(0); }
-    20%     { transform: translateX(-8px); }
-    40%     { transform: translateX(8px); }
-    60%     { transform: translateX(-6px); }
-    80%     { transform: translateX(6px); }
-  }
-  #pwModal.shake { animation: pwShake 0.45s ease; }
-
-  #pwIcon  { font-size: 32px; margin-bottom: 4px; }
-  #pwTitle { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
-  #pwSub   { font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
-
-  #pwInput {
-    width: 100%;
-    background: #1a1a1f;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
-    font-size: 16px;
-    padding: 12px 16px;
-    outline: none;
-    text-align: center;
-    letter-spacing: 0.2em;
-    transition: border-color 0.2s;
-    box-sizing: border-box;
-  }
-  #pwInput:focus { border-color: var(--accent1); }
-
-  #pwError {
-    display: none;
-    font-size: 12px;
-    color: var(--accent2);
-  }
-
-  #pwBtns {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    margin-top: 4px;
-  }
-  #pwBtns button {
-    flex: 1;
-    padding: 12px 0;
-    border-radius: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: opacity 0.15s, transform 0.15s;
-  }
-  #pwBtns button:hover { opacity: 0.85; transform: translateY(-1px); }
-  #pwCancel  { background: var(--border); color: var(--text-dim); }
-  #pwSubmit  { background: var(--accent1); color: #0a0a0b; }
-</style>
 
 </body>
 </html>

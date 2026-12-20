@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Project access | Effy Fan Works</title>
+  <link rel="stylesheet" href="{{ url_for('home_resources', filename='style.css') }}">
+  <style>
+    .access {
+      max-width: 420px;
+      margin: 12vh auto 0;
+      padding: 0 24px 40px;
+    }
+    .access-logo { display: block; width: 220px; max-width: 100%; margin-bottom: 36px; }
+    .access-logo img { display: block; width: 100%; height: auto; }
+    .access label { display: block; margin: 22px 0 8px; }
+    .access input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #6b6b6b;
+      border-radius: 8px;
+      font: inherit;
+    }
+    .access .button { margin-top: 18px; cursor: pointer; }
+    .access-error { margin-top: 8px; color: #a12424; }
+  </style>
+</head>
+<body>
+  <main class="access">
+    <a class="access-logo" href="{{ url_for('home') }}">
+      <img src="{{ url_for('public_assets', filename='images/effy-fan-works.png') }}" alt="Effy Fan Works home" width="1000" height="216">
+    </a>
+    <h1>Project access</h1>
+    <form method="post" action="{{ url_for('unlock', slug=slug) }}">
+      <input type="hidden" name="token" value="{{ token }}">
+      <label for="password">Portfolio password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" maxlength="128" required>
+      {% if message %}<p class="access-error" role="alert">{{ message }}</p>{% endif %}
+      <button class="button button-primary" type="submit">View project</button>
+    </form>
+  </main>
+</body>
+</html>
