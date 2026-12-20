@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Project access | Effy Fan Works</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="../project-unlock.js"></script>
+  <style>
+    .access {
+      max-width: 420px;
+      margin: 12vh auto 0;
+      padding: 0 24px 40px;
+    }
+    .access-logo { display: block; width: 220px; max-width: 100%; margin-bottom: 36px; }
+    .access-logo img { display: block; width: 100%; height: auto; }
+    .access label { display: block; margin: 22px 0 8px; }
+    .access input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #6b6b6b;
+      border-radius: 8px;
+      font: inherit;
+    }
+    .access .button { margin-top: 18px; cursor: pointer; }
+    .access .button:disabled { cursor: default; }
+    .access-status { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="access">
+    <a class="access-logo" href="../">
+      <img src="../assets/images/effy-fan-works.png" alt="Effy Fan Works home" width="1000" height="216">
+    </a>
+    <h1>Project access</h1>
+    <form method="post">
+      <label for="password">Portfolio password</label>
+      <input type="password" id="password" autocomplete="current-password" maxlength="128" required disabled>
+      <p class="access-status" role="status">Preparing project access…</p>
+      <button class="button button-primary" type="submit" disabled>View project</button>
+    </form>
+  </main>
+</body>
+</html>
