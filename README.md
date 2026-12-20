@@ -1,8 +1,21 @@
 # Effy Yue Fan portfolio
 
-The landing page at `/` links to the full portfolio at `/portfolio/`. Project pages and the files they use go through the password prompt. One unlock covers all eight projects for the browser session.
+The landing page at `/` links to the full portfolio at `/portfolio/`. Each project page and its files are encrypted for publication. One unlock covers all eight projects in the same browser for up to eight hours.
 
-## Preview locally
+## Build for GitHub Pages
+
+Use Node.js 22 or newer. Make a staging copy of the public portfolio, starting without a `locked-projects/` directory. Run the following command from the repository root. The prompt reads the release password without echoing it, and passes it to the build script over standard input.
+
+```sh
+python3 -c 'from getpass import getpass; print(getpass("Release password: "))' |
+  node _portfolio_tools/build-projects.mjs /path/to/private-projects /path/to/staging/portfolio
+```
+
+Commit the eight generated password prompt pages and the encrypted `portfolio/locked-projects/` directory from staging. Store the editable case studies and their assets outside the public repository. The project list, cover previews, and branding on the portfolio homepage are public. Use a long, unique password since visitors can download the encrypted files.
+
+Test the staged site over localhost before pushing to the GitHub Pages branch. The deployed site requires HTTPS and a browser with service workers and Web Crypto support.
+
+## Preview the original files locally
 
 From the repository root, run the following commands.
 
@@ -13,9 +26,3 @@ python3 -m venv .venv
 ```
 
 Enter the portfolio password at startup, then open [the local preview](http://127.0.0.1:8750/). The server looks for a sibling `private-projects` directory. Set `PORTFOLIO_PROJECTS_DIR` to an absolute path if the files are elsewhere.
-
-## Publish both pages
-
-Deploy this repository to a host that runs Python. Upload the protected project directories to a private location on that host and set `PORTFOLIO_PROJECTS_DIR` to that path. Set `PORTFOLIO_PASSWORD` as a runtime secret. Run `python _portfolio_server/serve_portfolio.py --https` and route the HTTPS domain to the server on port 8750.
-
-The current domain is published by GitHub Pages. Switch the domain to the Python host after testing the landing page, the portfolio button, and the password prompt on the deployment. [GitHub Pages hosting requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
